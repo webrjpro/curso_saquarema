@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma completa de estudos para o concurso de Assistente Administrativo da Câmara Municipal de Saquarema/RJ. Aulas, simulados, flashcards, mapas mentais e muito mais.">
+  <title>Curso Máximo - Assistente Administrativo | Saquarema/RJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SIDEBAR                                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a class="brand" href="#dashboard">
+          <div class="brand-logo">S</div>
+          <div class="brand-text">
+            <strong>Saquarema</strong>
+            <small>Assistente Administrativo</small>
+          </div>
+        </a>
+        <button id="mobile-menu-close" class="mobile-close" aria-label="Fechar menu">&times;</button>
+      </div>
+
+      <!-- Perfil do Aluno -->
+      <div class="user-profile">
+        <div class="user-avatar" id="user-avatar">🎓</div>
+        <div class="user-info">
+          <span class="user-level" id="user-level">Nível 1</span>
+          <span class="user-title" id="user-title">Iniciante</span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill" style="width:0%"></div>
+          <span class="xp-text" id="xp-text">0 / 100 XP</span>
+        </div>
+      </div>
+
+      <!-- Navegação Principal -->
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-page="dashboard" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Painel</span>
+        </button>
+        <button class="nav-btn" data-page="trilha" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.5"/><path d="m12 7-3.5 10"/><path d="m12 7 3.5 10"/><path d="M6 21h12"/></svg>
+          <span>Trilha</span>
+        </button>
+        <button class="nav-btn" data-page="curso" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Curso</span>
+        </button>
+        <button class="nav-btn" data-page="mapas" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Mapas</span>
+        </button>
+        <button class="nav-btn" data-page="flashcards" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="14" rx="2"/><rect x="6" y="8" width="16" height="14" rx="2"/></svg>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-btn" data-page="quiz" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Quiz</span>
+        </button>
+        <button class="nav-btn" data-page="questoes" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Questões</span>
+        </button>
+        <button class="nav-btn" data-page="erros" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Erros</span>
+        </button>
+        <button class="nav-btn" data-page="estatisticas" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Estatísticas</span>
+        </button>
+        <button class="nav-btn" data-page="plano" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Plano</span>
+        </button>
+        <button class="nav-btn" data-page="vespera" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Véspera</span>
+        </button>
+        <button class="nav-btn" data-page="chutes" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Macetes de Chute</span>
+        </button>
+        <button class="nav-btn" data-page="biblioteca" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Biblioteca PDF</span>
+        </button>
+      </nav>
+
+      <!-- Rodapé da Sidebar -->
+      <div class="sidebar-footer">
+        <div class="streak-badge" id="streak-badge">
+          🔥 <span id="streak-count">0</span> dias
+        </div>
+        <button id="pwa-install-btn" class="theme-btn" style="display: none;" type="button" title="Instalar App no Dispositivo" aria-label="Instalar App">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </button>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema claro/escuro">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <p class="topbar-eyebrow">Edital 01/2026 • Câmara Municipal de Saquarema/RJ</p>
+            <h1 id="page-title">Painel de Guerra</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Buscar aula, macete ou questão...">
+            <div id="search-results" class="search-results"></div>
+          </div>
+          <button id="btn-focus-mode" class="action-btn focus-btn" type="button" title="Modo Foco" aria-label="Modo Foco">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </button>
+          <button id="btn-quick-review" class="action-btn review-btn" type="button" title="Revisão Rápida" aria-label="Revisão Rápida">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ═══════ PAGE: DASHBOARD ═══════ -->
+      <section class="page active" id="page-dashboard" data-page="dashboard">
+        <div class="dashboard-hero">
+          <div class="hero-content">
+            <p class="hero-eyebrow">CURSO COMPLETO BASEADO NO EDITAL</p>
+            <h2 class="hero-title">Aprenda por mapa, resolva por padrão, corrija por erro.</h2>
+            <p class="hero-description">O edital cobra Português, Matemática, Informática e Conhecimentos Gerais. A prova tem 40 questões objetivas com 5 alternativas e mínimo de 50% de acerto. Aqui você estuda, treina e revisa com foco total em aprovação.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-page="curso">🚀 Começar Aula</button>
+              <button class="btn btn-secondary" type="button" data-page="quiz">📝 Abrir Simulado</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="countdown-card">
+              <div class="countdown-label">Dias até a prova</div>
+              <div class="countdown-number" id="countdown-display">---</div>
+              <div class="countdown-sub">Cada dia conta!</div>
+            </div>
+            <div class="mini-stats-grid">
+              <div class="mini-stat"><strong>40</strong><small>Questões</small></div>
+              <div class="mini-stat"><strong>4</strong><small>Matérias</small></div>
+              <div class="mini-stat"><strong>50%</strong><small>Nota mínima</small></div>
+              <div class="mini-stat"><strong>5</strong><small>Alternativas</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="metrics-grid" id="metrics-grid"></div>
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-text">
+                <p class="eyebrow">PLANO INTELIGENTE</p>
+                <h2>O que estudar agora</h2>
+              </div>
+              <button class="btn-text" type="button" data-page="plano">Ver cronograma →</button>
+            </div>
+            <div id="today-plan"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-text">
+                <p class="eyebrow">RAIO-X</p>
+                <h2>Distribuição da prova</h2>
+              </div>
+            </div>
+            <div id="distribution-chart"></div>
+          </div>
+        </div>
+        <div class="dashboard-grid" style="margin-top: 22px;">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-text">
+                <p class="eyebrow">GAMIFICAÇÃO</p>
+                <h2>Ranking e Conquistas</h2>
+              </div>
+            </div>
+            <div class="gamification-dashboard-layout" style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px;">
+              <div class="ranking-panel">
+                <h3 style="font-size: 0.9rem; margin-bottom: 10px; color: var(--muted);">🏆 Top 5 Saquarema</h3>
+                <div id="dashboard-ranking-list" style="display: grid; gap: 8px;"></div>
+              </div>
+              <div class="achievements-panel">
+                <h3 style="font-size: 0.9rem; margin-bottom: 10px; color: var(--muted);">🎖️ Conquistas Recentes</h3>
+                <div id="dashboard-achievements-list" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-text">
+                <p class="eyebrow">FEED</p>
+                <h2>Atividades Recentes</h2>
+              </div>
+            </div>
+            <div id="dashboard-activity-feed" style="display: grid; gap: 8px; max-height: 180px; overflow-y: auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: TRILHA ═══════ -->
+      <section class="page" id="page-trilha" data-page="trilha">
+        <div class="trail-header">
+          <h2>🗺️ Trilha de Estudos</h2>
+          <p>Complete cada módulo para desbloquear o próximo. Ganhe XP e suba de nível!</p>
+        </div>
+        <div class="trail-container" id="trail-container"></div>
+      </section>
+
+      <!-- ═══════ PAGE: CURSO ═══════ -->
+      <section class="page" id="page-curso" data-page="curso">
+        <div class="subject-tabs" id="subject-tabs"></div>
+        <div class="course-layout">
+          <aside class="lesson-sidebar panel">
+            <div class="panel-header"><h3>Aulas</h3></div>
+            <div id="lesson-list"></div>
+          </aside>
+          <article class="lesson-main panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow" id="course-eyebrow">Selecione uma aula</p>
+                <h2 id="course-title">Curso</h2>
+              </div>
+              <span class="status-pill" id="lesson-status">Não visto</span>
+              <button class="btn btn-primary" id="btn-mark-complete" type="button">✅ Marcar como visto</button>
+            </div>
+            <div id="lesson-content">
+              <div class="empty-state">Selecione uma matéria e uma aula para começar a estudar.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: MAPAS MENTAIS ═══════ -->
+      <section class="page" id="page-mapas" data-page="mapas">
+        <div class="map-toolbar">
+          <div class="map-tabs" id="map-tabs"></div>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <label style="display: flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: 0.85rem; cursor: pointer; color: var(--ink-secondary);">
+              <input type="checkbox" id="map-edit-toggle" style="width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer;">
+              <span>Modo Editor 🛠️</span>
+            </label>
+            <button class="btn btn-ghost" id="btn-fit-map" type="button">🔄 Centralizar</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="panel map-panel">
+            <canvas id="mind-map-canvas" width="1400" height="800" aria-label="Mapa mental interativo"></canvas>
+          </div>
+          <aside class="panel map-info" id="map-info-panel">
+            <p class="eyebrow">CLIQUE NOS BLOCOS</p>
+            <h3 id="map-node-title">Como usar</h3>
+            <div id="map-node-body">Toque em qualquer bloco do mapa para ver macetes, pegadinhas e dicas de revisão ativa.</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: FLASHCARDS ═══════ -->
+      <section class="page" id="page-flashcards" data-page="flashcards">
+        <div class="flash-layout">
+          <aside class="panel flash-controls">
+            <p class="eyebrow">REPETIÇÃO ESPAÇADA (SM-2)</p>
+            <h2>Flashcards</h2>
+            <label>Matéria <select id="flash-topic-select"></select></label>
+            <button class="btn btn-primary" id="btn-draw-card" type="button">🃏 Puxar Carta</button>
+            <button class="btn btn-ghost" id="btn-shuffle" type="button">🔀 Embaralhar</button>
+            <div id="flash-stats"></div>
+          </aside>
+          <div class="flash-stage">
+            <div class="flash-card-container">
+              <button class="flash-card" id="flash-card" type="button" aria-live="polite">
+                <div class="flash-front"><span class="flash-label">Clique em puxar carta</span></div>
+                <div class="flash-back"><span class="flash-label"></span></div>
+              </button>
+            </div>
+            <div class="flash-rating">
+              <button class="btn btn-danger rate-btn" data-rating="hard" type="button">❌ Errei</button>
+              <button class="btn btn-secondary rate-btn" data-rating="medium" type="button">🤔 Quase</button>
+              <button class="btn btn-primary rate-btn" data-rating="easy" type="button">✅ Acertei</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: QUIZ / SIMULADOS ═══════ -->
+      <section class="page" id="page-quiz" data-page="quiz">
+        <div class="quiz-layout">
+          <aside class="panel quiz-controls">
+            <p class="eyebrow">TREINO E PROVA</p>
+            <h2>Simulador</h2>
+            <label>Matéria <select id="quiz-topic"></select></label>
+            <label>Modo
+              <select id="quiz-mode">
+                <option value="train">Treino (correção imediata)</option>
+                <option value="exam">Prova (gabarito no final)</option>
+              </select>
+            </label>
+            <label>Quantidade
+              <select id="quiz-count">
+                <option value="5">5 questões</option>
+                <option value="10" selected>10 questões</option>
+                <option value="15">15 questões</option>
+                <option value="20">20 questões</option>
+                <option value="40">40 questões (simulado completo)</option>
+              </select>
+            </label>
+            <div class="timer-display" id="quiz-timer">00:00</div>
+            <button class="btn btn-primary" id="btn-start-quiz" type="button">▶ Iniciar</button>
+            <button class="btn btn-ghost" id="btn-finish-quiz" type="button">⏹ Finalizar</button>
+          </aside>
+          <div class="panel quiz-stage">
+            <div id="quiz-progress"></div>
+            <div id="quiz-question-area" class="empty-state">Escolha uma matéria e clique em iniciar. O modo prova esconde o gabarito até o final.</div>
+            <div id="quiz-feedback"></div>
+            <div id="quiz-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: QUESTÕES COMENTADAS ═══════ -->
+      <section class="page" id="page-questoes" data-page="questoes">
+        <div class="questions-header">
+          <h2>📋 Questões Comentadas</h2>
+          <div class="questions-filters">
+            <select id="questions-subject"></select>
+            <select id="questions-difficulty">
+              <option value="all">Todas as dificuldades</option>
+              <option value="1">⭐ Fácil</option>
+              <option value="2">⭐⭐ Médio</option>
+              <option value="3">⭐⭐⭐ Difícil</option>
+            </select>
+          </div>
+        </div>
+        <div id="questions-list"></div>
+      </section>
+
+      <!-- ═══════ PAGE: ERROS ═══════ -->
+      <section class="page" id="page-erros" data-page="erros">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">REVISÃO ATIVA</p>
+              <h2>📕 Caderno de Erros</h2>
+            </div>
+            <button class="btn btn-ghost" id="btn-clear-errors" type="button">🗑️ Limpar erros</button>
+          </div>
+          <div id="error-list">
+            <div class="empty-state">Nenhum erro registrado ainda. Faça um quiz para começar!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: ESTATÍSTICAS ═══════ -->
+      <section class="page" id="page-estatisticas" data-page="estatisticas">
+        <div class="stats-overview" id="stats-overview"></div>
+        <div class="stats-grid">
+          <div class="panel">
+            <h3>📊 Acertos por Matéria</h3>
+            <canvas id="radar-chart" width="400" height="400" aria-label="Gráfico radar de acertos"></canvas>
+          </div>
+          <div class="panel">
+            <h3>📈 Evolução (Simulados)</h3>
+            <canvas id="progress-chart-canvas" width="400" height="220" aria-label="Gráfico de linha de evolução"></canvas>
+          </div>
+          <div class="panel">
+            <h3>⏱️ Tempo de Estudo Semanal</h3>
+            <canvas id="study-hours-chart" width="400" height="220" aria-label="Gráfico de barras de tempo de estudo"></canvas>
+          </div>
+          <div class="panel">
+            <h3>🎯 Desempenho por Tema</h3>
+            <div id="subject-performance"></div>
+          </div>
+          <div class="panel">
+            <h3>🔮 Previsão</h3>
+            <div id="prediction-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: PLANO DE ESTUDOS ═══════ -->
+      <section class="page" id="page-plano" data-page="plano">
+        <div class="plano-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">EDITAL</p>
+                <h2>📅 Datas Oficiais</h2>
+              </div>
+            </div>
+            <div id="official-schedule"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">ACELERAÇÃO</p>
+                <h2>⚡ Plano de 7 Dias</h2>
+              </div>
+            </div>
+            <div id="sprint-plan"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">VÉSPERA</p>
+              <h2>✅ Checklist Final</h2>
+            </div>
+          </div>
+          <div id="final-checklist"></div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: VÉSPERA DE PROVA ═══════ -->
+      <section class="page" id="page-vespera" data-page="vespera">
+        <div class="vespera-header">
+          <h2>🎯 Modo Véspera de Prova</h2>
+          <p>Revisão ultra-condensada com os pontos mais importantes de cada matéria. Use nas últimas horas antes da prova.</p>
+          <button class="btn btn-primary" id="btn-start-eve" type="button">🚀 Iniciar Revisão Final</button>
+        </div>
+        <div class="vespera-grid" id="vespera-content"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+
+      <!-- ═══════ PAGE: MACETES DE CHUTE TÉCNICO ═══════ -->
+      <section class="page" id="page-chutes" data-page="chutes">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">ELIMINAÇÃO E TÁTICA</p>
+              <h2>🎯 Macetes e Chutes Profissionais</h2>
+            </div>
+          </div>
+          <div class="chutes-intro" style="margin-bottom: 20px; line-height: 1.65; color: var(--ink-secondary);">
+            <p><strong>Regra de Ouro:</strong> O chute profissional não é adivinhação. É transformar uma questão impossível em uma escolha entre duas alternativas prováveis. Primeiro elimine as incorretas óbvias; depois decida.</p>
+          </div>
+          <div class="chutes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+            <div class="concept-card trap-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #fed7aa; background: #fff7ed;">
+              <h3 style="margin-bottom: 8px; color: var(--danger); font-size: 1.05rem;">🚫 Alternativa Absoluta</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Palavras como <strong>sempre, nunca, todos, jamais</strong> geralmente indicam alternativas erradas em concursos. A banca raramente aceita regras sem exceção. Desconfie e confirme no enunciado.</p>
+            </div>
+            <div class="concept-card formula-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #bbf7d0; background: #f0fdf4;">
+              <h3 style="margin-bottom: 8px; color: var(--success); font-size: 1.05rem;">✅ Alternativa Moderada</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Palavras como <strong>em regra, geralmente, pode, conforme</strong> costumam ser mais seguras e corretas, especialmente nas matérias de Direito e Administração.</p>
+            </div>
+            <div class="concept-card recall-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #bfdbfe; background: #eff6ff;">
+              <h3 style="margin-bottom: 8px; color: var(--info); font-size: 1.05rem;">👯 Duas Alternativas Parecidas</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Se duas alternativas são extremamente parecidas, mudando apenas uma palavra ou detalhe, a banca costuma esconder a resposta certa em uma delas para testar a sua atenção aos detalhes.</p>
+            </div>
+            <div class="concept-card macete-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #e9d5ff; background: #fdf4ff;">
+              <h3 style="margin-bottom: 8px; color: var(--accent); font-size: 1.05rem;">✂️ Alternativa Fora do Assunto</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Algumas opções trazem conceitos bonitos e corretos teoricamente, mas que não respondem à pergunta do comando. Identifique e corte sem medo.</p>
+            </div>
+            <div class="concept-card trap-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #fed7aa; background: #fff7ed;">
+              <h3 style="margin-bottom: 8px; color: var(--danger); font-size: 1.05rem;">🎭 Alternativa Muito Emocional</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Alternativas que trazem opiniões fortes ou juízos de valor sem base no texto (ou leis) devem ser desconsideradas imediatamente, principalmente em Português e Conhecimentos Gerais.</p>
+            </div>
+            <div class="concept-card formula-box" style="padding: 16px; border-radius: var(--radius-sm); border: 1px solid #bbf7d0; background: #f0fdf4;">
+              <h3 style="margin-bottom: 8px; color: var(--success); font-size: 1.05rem;">🔢 Questão com Números</h3>
+              <p style="font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary);">Em questões matemáticas, você pode testar as alternativas fornecidas substituindo-as nas fórmulas ou equações para ver qual delas resolve o problema. É o "chute reverso".</p>
+            </div>
+          </div>
+          <div class="macete-box" style="margin-top: 20px; padding: 18px; border-radius: var(--radius-sm); border: 1px solid #e9d5ff; background: #fdf4ff; line-height: 1.65; color: var(--ink-secondary);">
+            <h3 style="margin-bottom: 8px; color: var(--accent); font-size: 1.1rem;">📊 Estratégia de Distribuição de Gabarito (Saquarema 2015)</h3>
+            <p>Na prova real de 2015 para Assistente Administrativo, a distribuição de gabarito foi a seguinte: <strong>A: 6, B: 6, C: 6, D: 11, E: 11</strong>. Embora as alternativas D e E tenham sido mais frequentes, a distribuição geral é balanceada. A estratégia correta é: quando restar dúvida entre duas alternativas, analise qual delas conversa melhor com o comando da questão, em vez de chutar em uma letra fixa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ PAGE: BIBLIOTECA PDF ═══════ -->
+      <section class="page" id="page-biblioteca" data-page="biblioteca">
+        <div class="trail-header">
+          <h2>📚 Biblioteca de Estudos</h2>
+          <p>Selecione um PDF do edital ou material complementar para abrir a Sala de Estudo Ativo.</p>
+        </div>
+        <div class="pdf-grid">
+          
+          <!-- PDF 1 -->
+          <button class="panel pdf-card" onclick="openPdfStudyRoom('apostila_dinamica_saquarema_v2.pdf')">
+            <div style="font-size: 3rem; background: var(--accent-light); padding: 16px; border-radius: 12px; width: 80px; height: 80px; display: grid; place-items: center; animation: float 3s ease-in-out infinite;">📖</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-top: 8px;">Apostila Dinâmica v2</h3>
+            <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0;">Teoria, Macetes, Chutes Técnicos, Simulados e Checklist da Apostila.</p>
+            <span class="status-pill" style="margin-top: auto; background: var(--accent-light); color: var(--accent-dark); padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 0.72rem;">Estudar Ativo</span>
+          </button>
+          
+          <!-- PDF 2 -->
+          <button class="panel pdf-card" onclick="openPdfStudyRoom('assistente_administrativo.pdf')">
+            <div style="font-size: 3rem; background: var(--accent-light); padding: 16px; border-radius: 12px; width: 80px; height: 80px; display: grid; place-items: center; animation: float 3.5s ease-in-out infinite;">📝</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-top: 8px;">Prova Oficial CEPERJ 2015</h3>
+            <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0;">Caderno de questões original do cargo de Assistente Administrativo em Saquarema.</p>
+            <span class="status-pill" style="margin-top: auto; background: var(--accent-light); color: var(--accent-dark); padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 0.72rem;">Estudar Ativo</span>
+          </button>
+          
+          <!-- PDF 3 -->
+          <button class="panel pdf-card" onclick="openPdfStudyRoom('edital.pdf')">
+            <div style="font-size: 3rem; background: var(--accent-light); padding: 16px; border-radius: 12px; width: 80px; height: 80px; display: grid; place-items: center; animation: float 4s ease-in-out infinite;">📜</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-top: 8px;">Edital de Abertura 01/2026</h3>
+            <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0;">Manual do candidato, regras de vagas e conteúdo programático oficial.</p>
+            <span class="status-pill" style="margin-top: auto; background: var(--accent-light); color: var(--accent-dark); padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 0.72rem;">Ler Regras</span>
+          </button>
+          
+          <!-- PDF 4 -->
+          <button class="panel pdf-card" onclick="openPdfStudyRoom('gabarito_final_tarde.pdf')">
+            <div style="font-size: 3rem; background: var(--accent-light); padding: 16px; border-radius: 12px; width: 80px; height: 80px; display: grid; place-items: center; animation: float 4.5s ease-in-out infinite;">✅</div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-top: 8px;">Gabarito Oficial CEPERJ</h3>
+            <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 0;">Tabela completa de respostas de todos os cargos do concurso da tarde.</p>
+            <span class="status-pill" style="margin-top: auto; background: var(--accent-light); color: var(--accent-dark); padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 0.72rem;">Conferir</span>
+          </button>
+          
+        </div>
+      </section>
+      
+      <!-- ═══════ PAGE: STUDY ROOM SPLIT-SCREEN ═══════ -->
+      <section class="page" id="page-studyroom" data-page="studyroom" style="grid-template-columns: 1fr; padding-top: 10px; width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; width: 100%; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-ghost" onclick="navigateTo('biblioteca')" style="min-height: auto; padding: 6px 12px; font-size: 0.85rem;">← Voltar para Biblioteca</button>
+          <h2 id="studyroom-pdf-title" style="font-size: 1.15rem; font-weight: 800; margin: 0;">Sala de Estudo</h2>
+        </div>
+        
+        <div class="split-screen-container">
+          <!-- Left Screen: PDF embed -->
+          <div class="panel" style="padding: 0; overflow: hidden; height: 100%; border: 1px solid var(--border); border-radius: var(--radius);">
+            <iframe id="studyroom-iframe" src="" style="width: 100%; height: 100%; border: none; background: var(--bg);"></iframe>
+          </div>
+          
+          <!-- Right Screen: Workspace with Tabs -->
+          <div class="panel" style="display: flex; flex-direction: column; gap: 14px; height: 100%; overflow: hidden; padding: 18px;">
+            <div class="workspace-tabs" style="display: flex; border-bottom: 1px solid var(--border); padding-bottom: 8px; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-text workspace-tab active" data-wtab="notes" onclick="setWorkspaceTab('notes')" style="font-size: 0.88rem; font-weight: 700; color: var(--accent); padding: 4px 8px;">📝 Anotações</button>
+              <button class="btn-text workspace-tab" data-wtab="flashcard" onclick="setWorkspaceTab('flashcard')" style="font-size: 0.88rem; font-weight: 700; color: var(--muted); padding: 4px 8px;">🃏 Gerar Card</button>
+              <button class="btn-text workspace-tab" data-wtab="question" onclick="setWorkspaceTab('question')" style="font-size: 0.88rem; font-weight: 700; color: var(--muted); padding: 4px 8px;">✍️ Criar Questão</button>
+            </div>
+            
+            <div class="workspace-content" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; margin-top: 10px;">
+              <!-- TAB 1: Notes -->
+              <div id="wtab-content-notes" class="wtab-pane">
+                <textarea id="studyroom-notes" placeholder="Digite suas anotações de estudo aqui... (Elas são salvas automaticamente localmente)" style="width: 100%; flex: 1; min-height: 220px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-solid); color: var(--ink); resize: none; font-family: inherit; font-size: 0.88rem; line-height: 1.5; outline: none;"></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 8px;">
+                  <span id="studyroom-char-count" style="font-size: 0.72rem; color: var(--muted);">0 caracteres</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-ghost" onclick="copyNotes()" style="min-height: auto; padding: 6px 12px; font-size: 0.78rem;">📋 Copiar</button>
+                    <button class="btn btn-primary" onclick="downloadNotes()" style="min-height: auto; padding: 6px 12px; font-size: 0.78rem; background: var(--accent-gradient); color: #fff;">💾 Baixar .TXT</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- TAB 2: Generate Flashcard -->
+              <div id="wtab-content-flashcard" class="wtab-pane" style="display: none; flex-direction: column; gap: 12px;">
+                <p style="font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.4;">Sintetize um conceito que você acabou de ler no PDF em uma pergunta e resposta rápida de memorização ativa.</p>
+                <label>Matéria
+                  <select id="wtab-flash-subject" style="width: 100%;"></select>
+                </label>
+                <label>Pergunta (Frente)
+                  <input type="text" id="wtab-flash-front" placeholder="Ex: Qual o macete para decorar os princípios da ADM?">
+                </label>
+                <label>Resposta (Verso)
+                  <input type="text" id="wtab-flash-back" placeholder="Ex: Sigla LIMPE: Legalidade, Impessoalidade, Moralidade...">
+                </label>
+                <button class="btn btn-primary" onclick="createCustomFlashcard()" style="margin-top: 6px; width: 100%;">➕ Adicionar Flashcard</button>
+              </div>
+              
+              <!-- TAB 3: Create Question -->
+              <div id="wtab-content-question" class="wtab-pane" style="display: none; flex-direction: column; gap: 12px;">
+                <p style="font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.4;">Crie uma questão de múltipla escolha com base no que você está revisando para treinar depois.</p>
+                <label>Matéria
+                  <select id="wtab-quest-subject" style="width: 100%;"></select>
+                </label>
+                <label>Pergunta
+                  <input type="text" id="wtab-quest-text" placeholder="Digite o enunciado da questão...">
+                </label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <label>Opção A <input type="text" id="wtab-quest-a" placeholder="Alternativa A"></label>
+                  <label>Opção B <input type="text" id="wtab-quest-b" placeholder="Alternativa B"></label>
+                  <label>Opção C <input type="text" id="wtab-quest-c" placeholder="Alternativa C"></label>
+                  <label>Opção D <input type="text" id="wtab-quest-d" placeholder="Alternativa D"></label>
+                </div>
+                <label>Opção E <input type="text" id="wtab-quest-e" placeholder="Alternativa E"></label>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px;">
+                  <label>Gabarito
+                    <select id="wtab-quest-correct" style="width: 100%;">
+                      <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                    </select>
+                  </label>
+                  <label>Explicação/Comentário
+                    <input type="text" id="wtab-quest-explanation" placeholder="Explique por que esta alternativa está certa...">
+                  </label>
+                </div>
+                <button class="btn btn-primary" onclick="createCustomQuestion()" style="margin-top: 6px; width: 100%;">➕ Cadastrar Questão</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  <!-- OVERLAYS                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <!-- Modo Foco (Pomodoro) -->
+  <div id="focus-overlay" class="overlay">
+    <div class="overlay-content focus-content">
+      <div class="overlay-header">
+        <h2>🎯 Modo Foco</h2>
+        <button id="btn-focus-close" class="overlay-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="pomodoro-display">
+        <div class="pomodoro-time" id="pomodoro-display">25:00</div>
+        <div class="pomodoro-label" id="pomodoro-label">Foco</div>
+      </div>
+      <div class="pomodoro-controls">
+        <button class="btn btn-primary" id="btn-pomodoro-toggle" type="button">▶ Iniciar</button>
+        <button class="btn btn-ghost" id="btn-pomodoro-reset" type="button">↺ Reset</button>
+      </div>
+      <div class="pomodoro-stats">
+        <span>Sessões completadas: <strong id="pomodoro-sessions">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revisão Rápida -->
+  <div id="review-overlay" class="overlay">
+    <div class="overlay-content review-content">
+      <div class="overlay-header">
+        <h2>⚡ Revisão Rápida</h2>
+        <button id="btn-review-close" class="overlay-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="review-card-display" class="review-card-display"></div>
+      <div class="review-controls">
+        <button class="btn btn-ghost" id="btn-review-prev" type="button">← Anterior</button>
+        <span id="review-counter">0 / 0</span>
+        <button class="btn btn-primary" id="btn-review-next" type="button">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Conquista -->
+  <div id="achievement-modal" class="modal">
+    <div class="modal-content">
+      <div class="achievement-icon" id="achievement-icon">🏆</div>
+      <h2 id="achievement-title">Conquista Desbloqueada!</h2>
+      <p id="achievement-desc"></p>
+      <button class="btn btn-primary" id="btn-achievement-close" type="button">Legal! 🎉</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

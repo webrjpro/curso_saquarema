@@ -1,0 +1,9 @@
+.codex_tmp/
+.gemini/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
